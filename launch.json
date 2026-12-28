@@ -1,0 +1,10 @@
+{
+  "kind": "evm_contracts",
+  "contracts": [
+    {
+      "contract": "TimeLockMerkleDropH08",
+      "constructorArgs": []
+    }
+  ],
+  "notes": "Deploy the single standalone TimeLockMerkleDropH08 application on Sepolia for cee.wtf Secret Santa Hour 08. The accepted Solidity 0.8.24 implementation has a zero-argument, nonpayable constructor with no timestamp restriction. It fixes DROP_HOUR=8, UNLOCK_AT=1798678800 and EXPIRES_AT=1798765200, a 86400-second half-open claim window, and MERKLE_ROOT=0xe1796a0d78a1800f14c2650328d2be5360a8870568778713b231db3f0b2aab44. This non-token claim vault reports symbol TLMD08 and totalSupply 0; it has no fees, token minting, pause, proxy or upgrades. The source fixes owner() to the supplied owner 0x293a101C65A367263141E0F354f1c6fCD190CEf3, independently of the factory and transaction origin. Its only owner operation is ReentrancyGuard-protected sweepAfterExpiry(to) for optional native ETH at or after EXPIRES_AT. Deployment requires no dependencies, funding or initialization calls. Claims record the caller, leaf and timestamp once per index. Proofs do not bind caller or index; the root with an empty proof is valid, and indices are not limited to eight. No participant dataset or nonempty valid proof was supplied, so participant eligibility is unverified. This manifest does not assert a live deployment."
+}
