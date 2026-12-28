@@ -1,0 +1,397 @@
+{
+  "contract": "TimeLockMerkleDropH08",
+  "source": "src/TimeLockMerkleDropH08.sol",
+  "compilerVersion": "0.8.24+commit.e11b9ed9",
+  "compilerSettings": {
+    "remappings": [
+      "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+      "forge-std/=lib/forge-std/src/",
+      "openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/"
+    ],
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "metadata": {
+      "bytecodeHash": "none"
+    },
+    "compilationTarget": {
+      "src/TimeLockMerkleDropH08.sol": "TimeLockMerkleDropH08"
+    },
+    "evmVersion": "shanghai",
+    "libraries": {}
+  },
+  "targetChain": {
+    "name": "Sepolia",
+    "chainId": 11155111
+  },
+  "constructorArguments": [],
+  "deploymentValueWei": "0",
+  "owner": "0x293a101C65A367263141E0F354f1c6fCD190CEf3",
+  "constants": {
+    "DROP_HOUR": 8,
+    "UNLOCK_AT": 1798678800,
+    "EXPIRES_AT": 1798765200,
+    "MERKLE_ROOT": "0xe1796a0d78a1800f14c2650328d2be5360a8870568778713b231db3f0b2aab44",
+    "symbol": "TLMD08",
+    "totalSupply": 0
+  },
+  "deploymentStatus": "not_deployed_by_this_assignment",
+  "deployedAddress": null,
+  "deploymentTransactionHash": null,
+  "claimDataset": null,
+  "sourceSha256": {
+    "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol": "8d0bac508a25133c9ff80206f65164cef959ec084645d1e7b06050c2971ae0fc",
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/MerkleProof.sol": "0c9a003ecff0f1fde559be648d43360000493d35666bf9221ff83f3bf3ddbccb",
+    "src/TimeLockMerkleDropH08.sol": "bb2a157b1e6d3e710e236206f8c5990a63efa57f5dbc08b8b498859219bdb8ab"
+  },
+  "abi": [
+    {
+      "type": "constructor",
+      "inputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "receive",
+      "stateMutability": "payable"
+    },
+    {
+      "type": "function",
+      "name": "DROP_HOUR",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "EXPIRES_AT",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "MERKLE_ROOT",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "UNLOCK_AT",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "claim",
+      "inputs": [
+        {
+          "name": "index",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "leaf",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "proof",
+          "type": "bytes32[]",
+          "internalType": "bytes32[]"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "claimRecord",
+      "inputs": [
+        {
+          "name": "index",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "claimant",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "leaf",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "claimedAt",
+          "type": "uint64",
+          "internalType": "uint64"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "isClaimed",
+      "inputs": [
+        {
+          "name": "index",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "isWindowOpen",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "owner",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "type": "function",
+      "name": "sweepAfterExpiry",
+      "inputs": [
+        {
+          "name": "to",
+          "type": "address",
+          "internalType": "address payable"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "symbol",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "type": "function",
+      "name": "totalSupply",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "type": "function",
+      "name": "verifyLeaf",
+      "inputs": [
+        {
+          "name": "leaf",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "proof",
+          "type": "bytes32[]",
+          "internalType": "bytes32[]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "type": "event",
+      "name": "DropClaimed",
+      "inputs": [
+        {
+          "name": "dropHour",
+          "type": "uint8",
+          "indexed": true,
+          "internalType": "uint8"
+        },
+        {
+          "name": "index",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "claimant",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "leaf",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "claimedAt",
+          "type": "uint64",
+          "indexed": false,
+          "internalType": "uint64"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "SweptAfterExpiry",
+      "inputs": [
+        {
+          "name": "to",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "error",
+      "name": "AlreadyClaimed",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "DropExpired",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidProof",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidRecipient",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotYetExpired",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotYetUnlocked",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ReentrancyGuardReentrantCall",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "SweepFailed",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "Unauthorized",
+      "inputs": []
+    }
+  ],
+  "creationBytecode": "0x608060405234801561000f575f80fd5b5060015f55610913806100215f395ff3fe6080604052600436106100c2575f3560e01c80638da5cb5b1161007c578063a6080f9211610057578063a6080f921461029f578063bb266e8f146102c5578063d12c8e0a146102e6578063e7bfdf99146102fa575f80fd5b80638da5cb5b1461020157806395d89b411461022f5780639e34070f14610263575f80fd5b80630112d77a146100cd57806303f059c71461010157806318160ddd1461012657806318906cc014610138578063460f95371461014f57806351e75e8b146101ce575f80fd5b366100c957005b5f80fd5b3480156100d8575f80fd5b506100ec6100e73660046107d2565b610319565b60405190151581526020015b60405180910390f35b34801561010c575f80fd5b50610118636b36fa9081565b6040519081526020016100f8565b348015610131575f80fd5b505f610118565b348015610143575f80fd5b50610118636b35a91081565b34801561015a575f80fd5b5061019f61016936600461081a565b5f90815260026020526040902080546001909101546001600160a01b038216929091600160a01b900467ffffffffffffffff1690565b604080516001600160a01b039094168452602084019290925267ffffffffffffffff16908201526060016100f8565b3480156101d9575f80fd5b506101187fe1796a0d78a1800f14c2650328d2be5360a8870568778713b231db3f0b2aab4481565b34801561020c575f80fd5b5060405173293a101c65a367263141e0f354f1c6fcd190cef381526020016100f8565b34801561023a575f80fd5b5060408051808201825260068152650a8989a8860760d31b602082015290516100f89190610831565b34801561026e575f80fd5b506100ec61027d36600461081a565b600881901c5f9081526001602081905260409091205460ff9092161b16151590565b3480156102aa575f80fd5b506102b3600881565b60405160ff90911681526020016100f8565b3480156102d0575f80fd5b506102e46102df36600461087d565b610381565b005b3480156102f1575f80fd5b506100ec6104e6565b348015610305575f80fd5b506102e46103143660046108a3565b610503565b5f6103798383808060200260200160405190810160405280939291908181526020018383602002808284375f920191909152507fe1796a0d78a1800f14c2650328d2be5360a8870568778713b231db3f0b2aab4492508891506106dc9050565b949350505050565b6103896106f1565b3373293a101c65a367263141e0f354f1c6fcd190cef3146103bc576040516282b42960e81b815260040160405180910390fd5b636b36fa904210156103e157604051632cc8960360e11b815260040160405180910390fd5b6001600160a01b03811615806103ff57506001600160a01b03811630145b1561041d57604051634e46966960e11b815260040160405180910390fd5b478015610496575f826001600160a01b0316826040515f6040518083038185875af1925050503d805f811461046d576040519150601f19603f3d011682016040523d82523d5f602084013e610472565b606091505b5050905080610494576040516313dd85ff60e31b815260040160405180910390fd5b505b816001600160a01b03167f945c7e7d1daec1cd0955c3503aae788b3cb36ec838d00ce64b3cce391031beb7826040516104d191815260200190565b60405180910390a2506104e360015f55565b50565b5f636b35a91042101580156104fe5750636b36fa9042105b905090565b636b35a9104210156105285760405163820ab9fb60e01b815260040160405180910390fd5b636b36fa90421061054c5760405163b1efd33560e01b815260040160405180910390fd5b61057284600881901c5f9081526001602081905260409091205460ff9092161b16151590565b1561059057604051630c8d9eab60e31b815260040160405180910390fd5b6105ef8282808060200260200160405190810160405280939291908181526020018383602002808284375f920191909152507fe1796a0d78a1800f14c2650328d2be5360a8870568778713b231db3f0b2aab4492508791506106dc9050565b61060c576040516309bde33960e01b815260040160405180910390fd5b600884811c5f908152600160208181526040808420805460ff8b1685901b1790558051606081018252338082524267ffffffffffffffff8181168487018181528587018e81528f8b5260028952998790209551865491516001600160a01b039091166001600160e01b031990921691909117600160a01b9190931602919091178455965192909501919091558151898152928301949094529193889290917f3f7e8ca95f6c4916c012d7df8e7837c909af86d9cdf2d16bac8880c21e7a061c910160405180910390a45050505050565b5f826106e88584610719565b14949350505050565b60025f540361071357604051633ee5aeb560e01b815260040160405180910390fd5b60025f55565b5f81815b8451811015610753576107498286838151811061073c5761073c6108f2565b602002602001015161075b565b915060010161071d565b509392505050565b5f818310610775575f828152602084905260409020610783565b5f8381526020839052604090205b9392505050565b5f8083601f84011261079a575f80fd5b50813567ffffffffffffffff8111156107b1575f80fd5b6020830191508360208260051b85010111156107cb575f80fd5b9250929050565b5f805f604084860312156107e4575f80fd5b83359250602084013567ffffffffffffffff811115610801575f80fd5b61080d8682870161078a565b9497909650939450505050565b5f6020828403121561082a575f80fd5b5035919050565b5f602080835283518060208501525f5b8181101561085d57858101830151858201604001528201610841565b505f604082860101526040601f19601f8301168501019250505092915050565b5f6020828403121561088d575f80fd5b81356001600160a01b0381168114610783575f80fd5b5f805f80606085870312156108b6575f80fd5b8435935060208501359250604085013567ffffffffffffffff8111156108da575f80fd5b6108e68782880161078a565b95989497509550505050565b634e487b7160e01b5f52603260045260245ffdfea164736f6c6343000818000a",
+  "runtimeBytecode": "0x6080604052600436106100c2575f3560e01c80638da5cb5b1161007c578063a6080f9211610057578063a6080f921461029f578063bb266e8f146102c5578063d12c8e0a146102e6578063e7bfdf99146102fa575f80fd5b80638da5cb5b1461020157806395d89b411461022f5780639e34070f14610263575f80fd5b80630112d77a146100cd57806303f059c71461010157806318160ddd1461012657806318906cc014610138578063460f95371461014f57806351e75e8b146101ce575f80fd5b366100c957005b5f80fd5b3480156100d8575f80fd5b506100ec6100e73660046107d2565b610319565b60405190151581526020015b60405180910390f35b34801561010c575f80fd5b50610118636b36fa9081565b6040519081526020016100f8565b348015610131575f80fd5b505f610118565b348015610143575f80fd5b50610118636b35a91081565b34801561015a575f80fd5b5061019f61016936600461081a565b5f90815260026020526040902080546001909101546001600160a01b038216929091600160a01b900467ffffffffffffffff1690565b604080516001600160a01b039094168452602084019290925267ffffffffffffffff16908201526060016100f8565b3480156101d9575f80fd5b506101187fe1796a0d78a1800f14c2650328d2be5360a8870568778713b231db3f0b2aab4481565b34801561020c575f80fd5b5060405173293a101c65a367263141e0f354f1c6fcd190cef381526020016100f8565b34801561023a575f80fd5b5060408051808201825260068152650a8989a8860760d31b602082015290516100f89190610831565b34801561026e575f80fd5b506100ec61027d36600461081a565b600881901c5f9081526001602081905260409091205460ff9092161b16151590565b3480156102aa575f80fd5b506102b3600881565b60405160ff90911681526020016100f8565b3480156102d0575f80fd5b506102e46102df36600461087d565b610381565b005b3480156102f1575f80fd5b506100ec6104e6565b348015610305575f80fd5b506102e46103143660046108a3565b610503565b5f6103798383808060200260200160405190810160405280939291908181526020018383602002808284375f920191909152507fe1796a0d78a1800f14c2650328d2be5360a8870568778713b231db3f0b2aab4492508891506106dc9050565b949350505050565b6103896106f1565b3373293a101c65a367263141e0f354f1c6fcd190cef3146103bc576040516282b42960e81b815260040160405180910390fd5b636b36fa904210156103e157604051632cc8960360e11b815260040160405180910390fd5b6001600160a01b03811615806103ff57506001600160a01b03811630145b1561041d57604051634e46966960e11b815260040160405180910390fd5b478015610496575f826001600160a01b0316826040515f6040518083038185875af1925050503d805f811461046d576040519150601f19603f3d011682016040523d82523d5f602084013e610472565b606091505b5050905080610494576040516313dd85ff60e31b815260040160405180910390fd5b505b816001600160a01b03167f945c7e7d1daec1cd0955c3503aae788b3cb36ec838d00ce64b3cce391031beb7826040516104d191815260200190565b60405180910390a2506104e360015f55565b50565b5f636b35a91042101580156104fe5750636b36fa9042105b905090565b636b35a9104210156105285760405163820ab9fb60e01b815260040160405180910390fd5b636b36fa90421061054c5760405163b1efd33560e01b815260040160405180910390fd5b61057284600881901c5f9081526001602081905260409091205460ff9092161b16151590565b1561059057604051630c8d9eab60e31b815260040160405180910390fd5b6105ef8282808060200260200160405190810160405280939291908181526020018383602002808284375f920191909152507fe1796a0d78a1800f14c2650328d2be5360a8870568778713b231db3f0b2aab4492508791506106dc9050565b61060c576040516309bde33960e01b815260040160405180910390fd5b600884811c5f908152600160208181526040808420805460ff8b1685901b1790558051606081018252338082524267ffffffffffffffff8181168487018181528587018e81528f8b5260028952998790209551865491516001600160a01b039091166001600160e01b031990921691909117600160a01b9190931602919091178455965192909501919091558151898152928301949094529193889290917f3f7e8ca95f6c4916c012d7df8e7837c909af86d9cdf2d16bac8880c21e7a061c910160405180910390a45050505050565b5f826106e88584610719565b14949350505050565b60025f540361071357604051633ee5aeb560e01b815260040160405180910390fd5b60025f55565b5f81815b8451811015610753576107498286838151811061073c5761073c6108f2565b602002602001015161075b565b915060010161071d565b509392505050565b5f818310610775575f828152602084905260409020610783565b5f8381526020839052604090205b9392505050565b5f8083601f84011261079a575f80fd5b50813567ffffffffffffffff8111156107b1575f80fd5b6020830191508360208260051b85010111156107cb575f80fd5b9250929050565b5f805f604084860312156107e4575f80fd5b83359250602084013567ffffffffffffffff811115610801575f80fd5b61080d8682870161078a565b9497909650939450505050565b5f6020828403121561082a575f80fd5b5035919050565b5f602080835283518060208501525f5b8181101561085d57858101830151858201604001528201610841565b505f604082860101526040601f19601f8301168501019250505092915050565b5f6020828403121561088d575f80fd5b81356001600160a01b0381168114610783575f80fd5b5f805f80606085870312156108b6575f80fd5b8435935060208501359250604085013567ffffffffffffffff8111156108da575f80fd5b6108e68782880161078a565b95989497509550505050565b634e487b7160e01b5f52603260045260245ffdfea164736f6c6343000818000a",
+  "methodIdentifiers": {
+    "DROP_HOUR()": "a6080f92",
+    "EXPIRES_AT()": "03f059c7",
+    "MERKLE_ROOT()": "51e75e8b",
+    "UNLOCK_AT()": "18906cc0",
+    "claim(uint256,bytes32,bytes32[])": "e7bfdf99",
+    "claimRecord(uint256)": "460f9537",
+    "isClaimed(uint256)": "9e34070f",
+    "isWindowOpen()": "d12c8e0a",
+    "owner()": "8da5cb5b",
+    "sweepAfterExpiry(address)": "bb266e8f",
+    "symbol()": "95d89b41",
+    "totalSupply()": "18160ddd",
+    "verifyLeaf(bytes32,bytes32[])": "0112d77a"
+  },
+  "notes": [
+    "Build handoff only, not a launch manifest or evidence of deployment.",
+    "The launch service supplies the confirmed address and transaction after deployment.",
+    "The participant dataset, leaf schema and nonempty membership proofs were not supplied.",
+    "The specified API permits an empty proof with leaf equal to the public Merkle root.",
+    "Claims bind neither index nor caller to the leaf and do not enforce an eight-seat cap.",
+    "No deployment, proof dataset, address or transaction has been fabricated."
+  ]
+}
