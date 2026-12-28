@@ -76,7 +76,7 @@ contract SweepTest is DropTestBase {
         _fund(3 ether);
         vm.warp(EXPIRY);
         vm.expectRevert(TimeLockMerkleDropH08.DropExpired.selector);
-        drop.claim(0, ROOT, _emptyProof());
+        drop.claim(0, _leafFor(0), _proofFor(0));
 
         uint256 previousBalance = bob.balance;
         vm.expectEmit(true, false, false, true, address(drop));
@@ -96,8 +96,8 @@ contract SweepTest is DropTestBase {
         vm.prank(OWNER);
         drop.sweepAfterExpiry(payable(bob));
         assertTrue(drop.isClaimed(255));
-        _assertRecord(255, alice, ROOT, uint64(UNLOCK));
-        assertTrue(drop.verifyLeaf(ROOT, _emptyProof()));
+        _assertRecord(255, alice, _leafFor(255), uint64(UNLOCK));
+        assertTrue(drop.verifyLeaf(_leafFor(255), _proofFor(255)));
     }
 
     function test_SweepRejectsZeroAndSelfRecipients() public {

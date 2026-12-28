@@ -2,7 +2,9 @@
 
 All dependencies are ordinary files; there are no submodules or install hooks.
 Only production-used OpenZeppelin sources and the forge-std Solidity source set
-needed for offline tests are included. Upstream files are unmodified.
+needed for offline tests are included. Files are upstream content; 20 of them (including `MerkleProof.sol`) were re-wrapped by
+`forge fmt` (whitespace/line breaks only). `dependencies.lock.json` pins the committed
+bytes; `foundry.toml` now excludes `lib/` from formatting so they stay fixed.
 
 | Package | Version | Included subset | License |
 | --- | --- | --- | --- |

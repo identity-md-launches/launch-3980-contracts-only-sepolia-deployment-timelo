@@ -15,4 +15,4 @@ for dependency in lock["dependencies"]:
         if actual != expected:
             raise SystemExit(f"Dependency integrity check failed: {relative}")
         count += 1
-print(f"Verified {count} unmodified dependency files; no network access required.")
+print(f"Verified {count} pinned dependency files; no network access required.")

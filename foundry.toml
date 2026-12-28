@@ -17,3 +17,4 @@ seed = "0xee3ffeb4f92b04dc86302c4f7644401f1d84839a5680baeeb98cd9ed27581926"
 
 [fmt]
 line_length = 110
+ignore = ["lib/**"]

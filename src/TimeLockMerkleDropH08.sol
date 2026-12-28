@@ -86,18 +86,21 @@ contract TimeLockMerkleDropH08 is ReentrancyGuard {
     }
 
     /// @notice Checks membership regardless of the claim window or claimed status.
-    /// @dev OpenZeppelin's empty-proof case accepts leaf == MERKLE_ROOT.
+    /// @dev Exactly MerkleProof.verify: its empty-proof case accepts leaf == MERKLE_ROOT here, but
+    ///      claim() additionally rejects every zero-length proof.
     function verifyLeaf(bytes32 leaf, bytes32[] calldata proof) external pure returns (bool) {
         return MerkleProof.verify(proof, MERKLE_ROOT, leaf);
     }
 
     /// @notice Records the first caller to claim this index within the window using a valid proof.
     /// @dev Error precedence is time bounds, duplicate index, then proof validity. No ETH is paid out.
+    ///      A zero-length proof is rejected: with no hashing step, OpenZeppelin's verify() reduces to
+    ///      leaf == MERKLE_ROOT, and the root is public, so it would prove nothing about membership.
     function claim(uint256 index, bytes32 leaf, bytes32[] calldata proof) external {
         if (block.timestamp < UNLOCK_AT) revert NotYetUnlocked();
         if (block.timestamp >= EXPIRES_AT) revert DropExpired();
         if (isClaimed(index)) revert AlreadyClaimed();
-        if (!MerkleProof.verify(proof, MERKLE_ROOT, leaf)) revert InvalidProof();
+        if (proof.length == 0 || !MerkleProof.verify(proof, MERKLE_ROOT, leaf)) revert InvalidProof();
 
         _claimedBitmap[index >> 8] |= uint256(1) << (index & 255);
         // The fixed claim window is wholly within uint64's range.

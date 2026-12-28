@@ -5,18 +5,18 @@ Validation completed against the delivered source with Solidity
 
 | Check | Result |
 | --- | --- |
-| `forge build --use ./test/scratch/solc-0.8.24` | Passed |
-| `forge test --use ./test/scratch/solc-0.8.24` | 43 passed, 0 failed, 0 skipped |
+| `forge build` | Passed |
+| `forge test` | 46 passed, 0 failed, 0 skipped |
 | `forge fmt --check` | Passed |
-| `python3 scripts/check_dependencies.py` | 33 unmodified dependency files verified |
+| `python3 scripts/check_dependencies.py` | 33 dependency files verified (20 differ from upstream only by `forge fmt` re-wrapping) |
 | `python3 scripts/export_release.py` | ABI/bytecode handoff exported and decoded successfully |
-| Creation / runtime size | 2,356 / 2,323 bytes; below 49,152 / 24,576 limits |
+| Creation / runtime size | 2,367 / 2,334 bytes; below 49,152 / 24,576 limits |
 | External library links / runtime immutable patches | None |
 
 The test invocation explicitly supplied
 `FOUNDRY_FUZZ_SEED=0xee3ffeb4f92b04dc86302c4f7644401f1d84839a5680baeeb98cd9ed27581926`.
-That same seed is pinned in the configuration. The 11 fuzz tests each ran 1,024
-cases: 11,264 fuzz cases plus 32 unit tests. Suites ran in Foundry's normal parallel
+That same seed is pinned in the configuration. The 12 fuzz tests each ran 1,024
+cases: 12,288 fuzz cases plus 34 unit tests. Suites ran in Foundry's normal parallel
 execution with isolated fixtures and no network or environment-dependent tests.
 
 ## Compiler-cache workaround
@@ -36,7 +36,7 @@ The normal offline verifier must provide the configured Solidity 0.8.24 toolchai
 
 ## Coverage and limits
 
-`Claims.t.sol` has 23 tests; `Sweep.t.sol` has 15; `Deployment.t.sol` has 5.
+`Claims.t.sol` has 26 tests; `Sweep.t.sol` has 15; `Deployment.t.sol` has 5.
 They cover the required unlock/expiry boundary behavior, duplicate/error precedence,
 events and records, bitmap isolation, optional ETH accounting and transfers,
 owner/recipient failures, reentrancy by an authorized owner, and timestamp-independent
@@ -49,9 +49,10 @@ files. No launch values were invented or read. The local deployment tests instea
 rehearse the supplied runtime-size/forbidden-opcode rule and verify fixed ownership
 and factory/origin rejection directly, without environment input.
 
-No actual participant dataset or nonempty valid membership proof was supplied.
-Success-path tests use the documented root/empty-proof case; invalid nonempty proofs
-and independent sorted-hash calculations are exercised. This does not establish
+No actual participant dataset was supplied. Success-path tests run the exact
+runtime bytecode with only the root constant swapped (vm.etch) for a known 8-leaf
+test tree and claim with genuine non-empty proofs; empty proofs (including the public
+root) are shown to revert `InvalidProof` on both the fixture and the deployed root. This does not establish
 the intended eight participants' eligibility. The specified API limitation is
 fully described in `README.md` and `docs/SECURITY.md`.
 

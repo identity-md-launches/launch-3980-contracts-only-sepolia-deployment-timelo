@@ -33,8 +33,9 @@ needed. Use the existing launch service to supply confirmed deployment identifie
 
 1. Complete independent review of the final source and launch manifest. This
    repository's tests and self-review are not an independent security audit.
-2. Review the documented eligibility limitation: root/empty-proof claims and
-   unbound indices/callers are valid. A restricted eight-seat campaign cannot
+2. Review the documented eligibility limitation: empty proofs are rejected by
+   `claim()` (confirm the tree has more than one leaf), but inner-node "leaves" and
+   unbound indices/callers are still accepted. A restricted eight-seat campaign cannot
    rely on this API alone. Changing that policy requires changing the requested
    design before deployment.
 3. Confirm the fixed owner can operate the supplied wallet. There is no ownership

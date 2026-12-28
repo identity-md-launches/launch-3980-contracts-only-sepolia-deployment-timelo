@@ -12,12 +12,13 @@ not a restricted eight-person distribution. A valid proof can be submitted by an
 caller and reused at other indices; transaction ordering decides who records a
 given index. There is no seat-count cap or per-leaf consumption record.
 
-Additionally, `MerkleProof.verify([], MERKLE_ROOT, MERKLE_ROOT)` returns true under
-the required OpenZeppelin implementation. Empty proofs do not perform a hashing
-step. The application preserves that behavior, so knowing the public root alone
-suffices to claim any unused index while the window is open. This is an application
-policy limitation, not a weakness in the hash function or a fabricated participant
-proof. The tests explicitly expose these semantics.
+`MerkleProof.verify([], MERKLE_ROOT, MERKLE_ROOT)` returns true under the required
+OpenZeppelin implementation, because an empty proof performs no hashing step. Since
+the root is public, `claim()` rejects every zero-length proof with `InvalidProof`
+(fixed in revision 2; `verifyLeaf()` is unchanged and still mirrors `verify`). This
+assumes the production tree has more than one leaf. The inner-node variant (an inner
+node submitted as a leaf with a shortened, non-empty proof) remains open until the
+requester supplies a leaf schema that allows on-chain leaf derivation or a fixed depth.
 
 No proof schema or actual participant dataset was supplied. There is no evidence
 that the root represents eight seats, any specific identity, or any media content.

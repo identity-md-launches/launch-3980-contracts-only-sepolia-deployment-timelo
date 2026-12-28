@@ -42,17 +42,32 @@ indices to eight seats, and does not prevent the same leaf being used at other
 indices. Claims can be copied or front-run. The first successful caller for an index
 is recorded permanently.
 
-OpenZeppelin's verifier accepts `leaf == MERKLE_ROOT` with an empty proof. That is
-also accepted here as the specified verifier behavior. Consequently, anyone can
-claim an unused index during the window without knowing a participant proof. Do
-not treat claim events as evidence of exclusive eligibility, identity, ownership
-of music, or entitlement to funds. Enforcing such a policy would require a changed
-specification and a new deployment; an interface warning alone cannot enforce it.
+OpenZeppelin's verifier accepts `leaf == MERKLE_ROOT` with an empty proof, and the
+root is public. `claim()` therefore rejects every zero-length proof with
+`InvalidProof` (same error, same precedence: after the time and duplicate checks).
+`verifyLeaf()` remains exactly `MerkleProof.verify` as specified, so
+`verifyLeaf(MERKLE_ROOT, [])` still returns true; only `claim()` adds the rule.
 
-The actual participant dataset, leaf encoding and nonempty membership proofs were
-not provided. Success tests use the honest root/empty-proof case; they do not claim
-to validate the eight intended participant records. Invalid nonempty proofs and
-independent sorted-pair hashing are tested. No participant data or proofs have been
+**Requester assumption:** the tree behind `MERKLE_ROOT` has more than one leaf. A
+single-leaf tree (leaf == root) would be unclaimable with this rule.
+
+**Remaining known limitations (need the requester's leaf schema to close):**
+- Leaves and inner nodes are not domain-separated and no proof depth is enforced, so
+  once any genuine proof is public, an inner node with a shortened (non-empty) proof
+  also verifies.
+- A valid `(leaf, proof)` is a bearer credential: it is not bound to `index` or
+  `msg.sender` and is not consumed, so it can be front-run or replayed at other
+  indices. Binding it (e.g. requiring
+  `leaf == keccak256(bytes.concat(keccak256(abi.encode(index, msg.sender))))`) is only
+  correct if the dataset was built with that schema, which was not supplied.
+
+Do not treat claim events as evidence of exclusive eligibility, identity, ownership
+of music, or entitlement to funds.
+
+The actual participant dataset and leaf encoding were not provided. Success tests
+run the project's exact runtime bytecode with only the 32-byte root constant
+replaced (`vm.etch`) by the root of a known 8-leaf sorted-pair test tree, and claim
+with genuine 3-element proofs. No production participant data or proofs have been
 invented. See [the security review](docs/SECURITY.md) for the concrete implications.
 
 ## API and funds
